@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — MD Decoration</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .admin-wrap { max-width: 1000px; margin: 0 auto; padding: 60px 28px; }
+  .key-box { display:flex; gap:10px; margin-bottom:30px; max-width:420px; }
+  .key-box input { flex:1; padding:12px 14px; border:1px solid var(--line); border-radius:3px; }
+  table { width:100%; border-collapse: collapse; margin-bottom: 50px; background:#fff; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); font-size:0.88rem; vertical-align:top; }
+  th { background: var(--ivory-deep); font-family: var(--font-body); font-weight:600; }
+  .empty { color: var(--sage); font-size:0.9rem; }
+</style>
+</head>
+<body>
+<div class="admin-wrap">
+  <div class="eyebrow">Private</div>
+  <h1 style="margin-bottom:6px;">MD Decoration — Admin</h1>
+  <p style="margin-bottom:30px; color:#4a443d;">Enter your admin key to view bookings and messages submitted through the website. The key is set on the server via the <code>ADMIN_KEY</code> environment variable (see README).</p>
+
+  <div class="key-box">
+    <input type="password" id="admin-key" placeholder="Admin key">
+    <button class="btn btn-primary" id="load-btn">Load</button>
+  </div>
+
+  <div id="admin-error" style="color:#a33; margin-bottom:20px;"></div>
+
+  <h2>Bookings</h2>
+  <div id="bookings-wrap"><p class="empty">Enter your admin key above to load bookings.</p></div>
+
+  <h2>Messages</h2>
+  <div id="messages-wrap"><p class="empty">Enter your admin key above to load messages.</p></div>
+</div>
+
+<script>
+document.getElementById('load-btn').addEventListener('click', async () => {
+  const key = document.getElementById('admin-key').value.trim();
+  const errBox = document.getElementById('admin-error');
+  errBox.textContent = '';
+  if (!key) { errBox.textContent = 'Please enter the admin key.'; return; }
+
+  try {
+    const [bRes, mRes] = await Promise.all([
+      fetch(`/api/admin/bookings?key=${encodeURIComponent(key)}`).then(r => r.json()),
+      fetch(`/api/admin/messages?key=${encodeURIComponent(key)}`).then(r => r.json())
+    ]);
+
+    if (!bRes.success) { errBox.textContent = bRes.error || 'Invalid key.'; return; }
+
+    renderTable('bookings-wrap', bRes.data, [
+      ['full_name','Name'], ['phone','Phone'], ['email','Email'], ['event_type','Event'],
+      ['event_date','Date'], ['guests','Guests'], ['location','Location'], ['message','Notes'], ['created_at','Submitted']
+    ]);
+    renderTable('messages-wrap', mRes.data, [
+      ['full_name','Name'], ['email','Email'], ['phone','Phone'], ['subject','Subject'], ['message','Message'], ['created_at','Submitted']
+    ]);
+  } catch (e) {
+    errBox.textContent = 'Could not reach the server.';
+  }
+});
+
+function renderTable(containerId, rows, cols) {
+  const el = document.getElementById(containerId);
+  if (!rows || rows.length === 0) {
+    el.innerHTML = '<p class="empty">No entries yet.</p>';
+    return;
+  }
+  const head = cols.map(c => `<th>${c[1]}</th>`).join('');
+  const body = rows.map(r => `<tr>${cols.map(c => `<td>${(r[c[0]] ?? '').toString().replace(/</g,'&lt;')}</td>`).join('')}</tr>`).join('');
+  el.innerHTML = `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+}
+</script>
+</body>
+</html>

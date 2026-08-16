@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact &amp; Booking — MD Decoration &amp; Event Planner</title>
+<meta name="description" content="Book MD Decoration for your event or send us a message. Located in Mkwajuni, Songwe, Tanzania.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a href="index.html" class="brand">
+      <span class="mark">MD</span>
+      <span>Mkorea Decoration<small>Event Planner &amp; Decor</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="tel:+255761892677" class="btn btn-ghost">Call us</a>
+      <a href="contact.html#booking" class="btn btn-primary">Book now</a>
+    </div>
+    <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow" style="justify-content:center;">Get in touch</div>
+      <h1>Let's start planning your event</h1>
+      <p class="lede">Reach us directly, or fill in the booking form below and we'll follow up to confirm your date.</p>
+    </div>
+  </section>
+
+  <section class="tight" id="booking">
+    <div class="wrap contact-layout">
+
+      <!-- Contact info -->
+      <div>
+        <div class="contact-info-card">
+          <h3>Reach MD Decoration</h3>
+          <div class="info-row">
+            <div>
+              <span class="lbl">Location</span>
+              <span class="val">Mkwajuni, Songwe, Tanzania</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div>
+              <span class="lbl">Phone</span>
+              <a href="tel:+255761892677" data-phone="text">+255 761 892 677</a>
+            </div>
+          </div>
+          <div class="info-row">
+            <div>
+              <span class="lbl">WhatsApp</span>
+              <a href="https://wa.me/255658452677" target="_blank" rel="noopener" data-whatsapp>+255 658 452 677</a>
+            </div>
+          </div>
+          <div class="info-row">
+            <div>
+              <span class="lbl">Email</span>
+              <a href="mailto:F60group@gmail.com" data-email="text">F60group@gmail.com</a>
+            </div>
+          </div>
+          <div class="quick-actions">
+            <a href="https://wa.me/255658452677" target="_blank" rel="noopener" class="btn btn-whatsapp" data-whatsapp>Message on WhatsApp</a>
+            <a href="tel:+255761892677" class="btn btn-gold">Call now</a>
+          </div>
+          <div class="map-embed">
+            <iframe src="https://maps.google.com/maps?q=Mkwajuni%2C%20Songwe%2C%20Tanzania&z=12&output=embed" title="MD Decoration location map — Mkwajuni, Songwe" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- Forms -->
+      <div class="form-card">
+        <div class="form-tabs">
+          <button type="button" data-tab="book" class="active">Book an event</button>
+          <button type="button" data-tab="message">Send a message</button>
+        </div>
+
+        <!-- Booking form -->
+        <form id="booking-form" data-panel="book">
+          <div class="field-row">
+            <div class="field">
+              <label for="b-name">Full name *</label>
+              <input type="text" id="b-name" name="full_name" required>
+            </div>
+            <div class="field">
+              <label for="b-phone">Phone number *</label>
+              <input type="tel" id="b-phone" name="phone" placeholder="e.g. 0761 892 677" required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="b-email">Email</label>
+              <input type="email" id="b-email" name="email">
+            </div>
+            <div class="field">
+              <label for="b-event-type">Event type *</label>
+              <select id="b-event-type" name="event_type" required>
+                <option value="" disabled selected>Select an event type</option>
+                <option>Wedding / White wedding</option>
+                <option>Introduction / Send-off</option>
+                <option>Corporate event</option>
+                <option>Community / Church event</option>
+                <option>Birthday / Private party</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="b-date">Event date</label>
+              <input type="date" id="b-date" name="event_date">
+            </div>
+            <div class="field">
+              <label for="b-guests">Estimated guests</label>
+              <input type="text" id="b-guests" name="guests" placeholder="e.g. 150">
+            </div>
+          </div>
+          <div class="field">
+            <label for="b-location">Venue / location</label>
+            <input type="text" id="b-location" name="location" placeholder="Venue name or area">
+          </div>
+          <div class="field">
+            <label for="b-message">Tell us about your vision</label>
+            <textarea id="b-message" name="message" placeholder="Colours, theme, package of interest…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Request booking</button>
+          <div class="form-msg" id="booking-msg"></div>
+        </form>
+
+        <!-- Contact form -->
+        <form id="contact-form" data-panel="message" style="display:none;">
+          <div class="field-row">
+            <div class="field">
+              <label for="c-name">Full name *</label>
+              <input type="text" id="c-name" name="full_name" required>
+            </div>
+            <div class="field">
+              <label for="c-phone">Phone number</label>
+              <input type="tel" id="c-phone" name="phone">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input type="email" id="c-email" name="email">
+            </div>
+            <div class="field">
+              <label for="c-subject">Subject</label>
+              <input type="text" id="c-subject" name="subject" placeholder="What is this about?">
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-message">Message *</label>
+            <textarea id="c-message" name="message" required placeholder="How can we help?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <div class="form-msg" id="contact-msg"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Mkorea Decoration</div>
+        <p style="color:rgba(251,246,236,0.7); max-width:32ch;">Event decoration &amp; planning based in Mkwajuni, Songwe — styling weddings, introductions and community celebrations.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="contact.html">Contact &amp; booking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li>Weddings</li>
+          <li>Introductions &amp; Send-off</li>
+          <li>Corporate &amp; community</li>
+          <li>Birthdays &amp; private parties</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Mkwajuni, Songwe, Tanzania</li>
+          <li><a href="tel:+255761892677" data-phone="text">+255 761 892 677</a></li>
+          <li><a href="https://wa.me/255658452677" target="_blank" rel="noopener" data-whatsapp>WhatsApp: +255 658 452 677</a></li>
+          <li><a href="mailto:F60group@gmail.com" data-email="text">F60group@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year></span> Mkorea Decoration Investment. All rights reserved.</span>
+      <span>Designed &amp; built for MD Decoration</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  // Tab switching between booking and message forms
+  document.querySelectorAll('.form-tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.form-tabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.dataset.tab;
+      document.querySelectorAll('form[data-panel]').forEach(f => {
+        f.style.display = (f.dataset.panel === target) ? 'block' : 'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>
